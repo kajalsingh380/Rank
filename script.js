@@ -4,7 +4,7 @@ const data = [
     { rank: 2, Roll: "0245cds015", name: "Ankit Singh", marks: 88, linkedin: "https://linkedin.com", github: "https://github.com" },
     { rank: 3, Roll: "0245cds015",name: "Sneha Verma", marks: 82, linkedin: "https://linkedin.com", github: "https://github.com" },
     { rank: 4, Roll: "0245cds015", name: " tikal Verma", marks: 72, linkedin: "https://linkedin.com", github: "https://github.com" },
-    { rank: 5, Roll: "0245cds015", name: " sefali Verma", marks: 62, linkedin: "https://linkedin.com", github: "https://github.com" },
+    { rank: 5, Roll: "0245cds018", name: " sefali Verma", marks: 62, linkedin: "https://linkedin.com", github: "https://github.com" },
     { rank: 5, Roll: "0245cds015", name: " aarav rani", marks: 62, linkedin: "https://linkedin.com", github: "https://github.com" }
 ];
 
@@ -20,7 +20,6 @@ function renderTable(filteredData) {
                 <th>Marks</th>
                 <th>LinkedIn</th>
                 <th>GitHub</th>
-                <th>email</th>
             </tr>
         </thead>
         <tbody>
@@ -32,7 +31,6 @@ function renderTable(filteredData) {
                     <td>${item.marks}</td>
                     <td><a href="${item.linkedin}" target="_blank">LinkedIn</a></td>
                     <td><a href="${item.github}" target="_blank">GitHub</a></td>
-                     <td><a href="${item.email}" target="black">email</a></td>
                 </tr>
             `).join('')}
         </tbody>
@@ -47,9 +45,6 @@ function searchData() {
         renderTable(data);
     } else {
         const filteredData = data.filter(item => 
-            item.name.toLowerCase().includes(searchInput) ||
-            item.rank.toString().includes(searchInput) ||
-            item.marks.toString().includes(searchInput) ||
             item.Roll.toLowerCase().includes(searchInput)
         );
         renderTable(filteredData);
